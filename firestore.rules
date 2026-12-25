@@ -1,0 +1,242 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'arohang6@gmail.com' ||
+        request.auth.token.email == 'partha.60601@gmail.com'
+      );
+    }
+
+    // Validation Blueprints (Pillar 2)
+    function isValidSiteContent(data) {
+      return data.keys().hasAll(['entries', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['entries', 'updatedBy', 'updatedAt']) &&
+        data.entries is map &&
+        data.entries.size() <= 120 &&
+        data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 160 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'email', 'role', 'branch', 'status', 'createdAt', 'updatedAt']) &&
+        data.uid is string && isValidId(data.uid) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role in ['student', 'parent', 'mentor', 'admin'] &&
+        (!('branch' in data) || (data.branch is string && data.branch.size() <= 64)) &&
+        data.status in ['active', 'pending', 'suspended'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSession(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'branch', 'date', 'timeSlot', 'subject', 'mentorName', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'title', 'branch', 'date', 'timeSlot', 'subject', 'mentorName', 'status', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.branch in ['South Riding', 'Sterling', 'Chantilly', 'Herndon'] &&
+        data.date is string && data.date.size() >= 4 && data.date.size() <= 32 &&
+        data.timeSlot is string && data.timeSlot.size() >= 2 && data.timeSlot.size() <= 32 &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 80 &&
+        data.mentorName is string && data.mentorName.size() >= 1 && data.mentorName.size() <= 120 &&
+        data.status in ['scheduled', 'completed', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidServiceHourLog(data) {
+      return data.keys().hasAll(['ownerId', 'date', 'hours', 'branch', 'activity', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['ownerId', 'date', 'hours', 'branch', 'activity', 'status', 'createdAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.date is string && data.date.size() >= 4 && data.date.size() <= 32 &&
+        data.hours is number && data.hours > 0 && data.hours <= 24 &&
+        data.branch is string && data.branch.size() >= 2 && data.branch.size() <= 64 &&
+        data.activity is string && data.activity.size() >= 2 && data.activity.size() <= 160 &&
+        data.status in ['pending', 'verified'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEnrollment(data) {
+      return data.keys().hasAll(['ownerId', 'roleType', 'fullName', 'contact', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['ownerId', 'roleType', 'fullName', 'contact', 'gradeBand', 'branch', 'notes', 'status', 'createdAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.roleType in ['k8-student', 'hs-mentor', 'sponsor', 'board-role'] &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.contact is string && data.contact.size() >= 3 && data.contact.size() <= 160 &&
+        (!('gradeBand' in data) || (data.gradeBand is string && data.gradeBand.size() <= 64)) &&
+        (!('branch' in data) || (data.branch is string && data.branch.size() <= 64)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 800)) &&
+        data.status in ['submitted', 'reviewed', 'accepted'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidQuestion(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'email', 'topic', 'question', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['ownerId', 'name', 'email', 'topic', 'question', 'status', 'createdAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120 &&
+        data.question is string && data.question.size() >= 5 && data.question.size() <= 1200 &&
+        data.status in ['open', 'answered'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['ownerId', 'eventType', 'target', 'createdAt']) &&
+        data.keys().hasOnly(['ownerId', 'eventType', 'target', 'createdAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.eventType in ['page_view', 'directory_jump', 'signup', 'question', 'session_created'] &&
+        data.target is string && data.target.size() >= 1 && data.target.size() <= 120 &&
+        data.createdAt is timestamp;
+    }
+
+    // 1. Public Editable CMS Content
+    match /site_content/{docId} {
+      allow get: if isValidId(docId) && docId == 'public';
+      allow list: if isAdmin();
+      allow create: if isValidId(docId) && docId == 'public' && isValidSiteContent(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isValidId(docId) && docId == 'public' && isValidSiteContent(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['entries', 'updatedBy', 'updatedAt']) && isAdmin();
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // 2. User Profiles (PII Isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        userId == request.auth.uid &&
+        incoming().role in ['student', 'parent', 'mentor'] &&
+        incoming().status == 'active' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'branch', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 3. Mentoring Sessions
+    match /sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(sessionId) && isValidSession(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'scheduled' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(sessionId) && isValidSession(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid &&
+            existing().status == 'scheduled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'branch', 'date', 'timeSlot', 'subject', 'status', 'updatedAt']))
+        );
+      allow delete: if isVerified() && isValidId(sessionId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // 4. Service Hours Logs
+    match /service_hours/{logId} {
+      allow get: if isValidId(logId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(logId) && isValidServiceHourLog(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(logId) && isValidServiceHourLog(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isVerified() && isValidId(logId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // 5. Cohort 1 Enrollments & Applications
+    match /enrollments/{enrollmentId} {
+      allow get: if isValidId(enrollmentId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(enrollmentId) && isValidEnrollment(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'submitted' &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(enrollmentId) && isValidEnrollment(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(enrollmentId) && isAdmin();
+    }
+
+    // 6. Community Questions
+    match /questions/{questionId} {
+      allow get: if isValidId(questionId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(questionId) && isValidQuestion(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'open' &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(questionId) && isValidQuestion(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(questionId) && isAdmin();
+    }
+
+    // 7. Analytics Events
+    match /analytics_events/{eventId} {
+      allow get, list: if isAdmin();
+      allow create: if isVerified() && isValidId(eventId) && isValidAnalyticsEvent(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if isValidId(eventId) && isAdmin();
+    }
+
+    // 8. Trusted Admins Registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list, write: if isAdmin();
+    }
+  }
+}

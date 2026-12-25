@@ -1,0 +1,317 @@
+{
+  "entities": {
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Publicly readable editable text content map for sparklabsvirginia.com",
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "object",
+          "description": "Key-value map of editable copy slots"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["entries", "updatedBy", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile with role and status",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "parent", "mentor", "admin"]
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "MentoringSession": {
+      "title": "MentoringSession",
+      "description": "Scheduled Saturday mentoring session at a Loudoun or Fairfax library branch",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["South Riding", "Sterling", "Chantilly", "Herndon"]
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "mentorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "branch", "date", "timeSlot", "subject", "mentorName", "status", "createdAt", "updatedAt"]
+    },
+    "ServiceHourLog": {
+      "title": "ServiceHourLog",
+      "description": "Mentor volunteer and PTSA community service hours record",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "hours": {
+          "type": "number"
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "activity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "date", "hours", "branch", "activity", "status", "createdAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Cohort 1 student enrollment, mentor audition booking, sponsorship, or board application",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roleType": {
+          "type": "string",
+          "enum": ["k8-student", "hs-mentor", "sponsor", "board-role"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "gradeBand": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "reviewed", "accepted"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "roleType", "fullName", "contact", "status", "createdAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Community question submitted to the SPARK Labs team",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "question": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "answered"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "email", "topic", "question", "status", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Recorded usage event for admin analytics",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["page_view", "directory_jump", "signup", "question", "session_created"]
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "eventType", "target", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator lookup entry",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/site_content/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Publicly readable editable site content managed by verified admins"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolation"
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/MentoringSession" },
+      "description": "Scheduled Saturday mentoring sessions per mentor or admin"
+    },
+    "/service_hours/{logId}": {
+      "schema": { "$ref": "#/entities/ServiceHourLog" },
+      "description": "Logged volunteer and PTSA community service hours"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Cohort 1 enrollments, mentor auditions, sponsors, and board applications"
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Community questions submitted via the site"
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Admin-only analytics events"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted server/admin role registry"
+    }
+  }
+}

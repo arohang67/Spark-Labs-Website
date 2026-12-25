@@ -1,0 +1,6 @@
+{
+  "name": "SPARK Labs Virginia",
+  "description": "Youth-led Saturday mentorship, Virginia SOL reading and math growth, Freedom High School PTSA pantry drives, and free take-home STEM kits across Loudoun and Fairfax Counties.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,427 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-heading: 'Funnel Display', sans-serif;
+  --font-body: 'Host Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --bg-white: #ffffff;
+  --bg-bento: #f4f4f6;
+  --bg-paper: #faf7f0;
+  --bg-obsidian: #0c0f1a;
+  --bg-obsidian-card: #151a2c;
+  --bg-callout: #e8fdf5;
+  --ink: #111524;
+  --ink-soft: #3c4359;
+  --ink-muted: #5d647a;
+  --border-ink: #111524;
+  --surface-card: #ffffff;
+  --surface-soft: #faf7f0;
+  --c-orange: #f26419;
+  --c-orange-lip: #a63d07;
+  --c-blue: #2563eb;
+  --c-blue-lip: #143b99;
+  --c-pink: #db2777;
+  --c-pink-lip: #91124b;
+  --c-green: #169c4b;
+  --c-green-lip: #0b612d;
+  --c-purple: #7c3aed;
+  --c-purple-lip: #4c1d95;
+  --c-cream: #fffdf7;
+  --c-cream-lip: #b8b09c;
+  --shadow-sm: 4px 4px 0px #111524;
+  --shadow-md: 6px 6px 0px #111524;
+  --shadow-lg: 9px 9px 0px #111524;
+}
+
+html.dark {
+  --bg-white: #141928;
+  --bg-bento: #111624;
+  --bg-paper: #0d111c;
+  --bg-callout: #112a24;
+  --ink: #f3f5fc;
+  --ink-soft: #c7cde0;
+  --ink-muted: #9aa3bd;
+  --border-ink: #344061;
+  --surface-card: #171d2f;
+  --surface-soft: #101524;
+  --c-cream: #1f2740;
+  --c-cream-lip: #0d111c;
+  --shadow-sm: 4px 4px 0px #06080f;
+  --shadow-md: 6px 6px 0px #06080f;
+  --shadow-lg: 9px 9px 0px #06080f;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile SPARK Labs Cards & Buttons with Dark Mode Support */
+.spark-card {
+  background: var(--surface-card);
+  border: 2.5px solid var(--border-ink);
+  box-shadow: var(--shadow-md);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.spark-card-sm {
+  background: var(--surface-card);
+  border: 2.5px solid var(--border-ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.spark-card-hover:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 7px 0px var(--border-ink);
+}
+
+.spark-card-dark {
+  background: var(--bg-obsidian-card);
+  border: 2px solid #2a3352;
+  box-shadow: 6px 6px 0px #05070d;
+}
+
+.lego-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  border: 2.5px solid var(--border-ink);
+  box-shadow: 0 4px 0 var(--border-ink);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lego-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border-ink);
+}
+
+.lego-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--border-ink);
+}
+
+.lego-btn-blue {
+  background-color: var(--c-blue);
+  color: #ffffff;
+  border-bottom: 5px solid var(--c-blue-lip);
+}
+
+.lego-btn-orange {
+  background-color: var(--c-orange);
+  color: #ffffff;
+  border-bottom: 5px solid var(--c-orange-lip);
+}
+
+.lego-btn-pink {
+  background-color: var(--c-pink);
+  color: #ffffff;
+  border-bottom: 5px solid var(--c-pink-lip);
+}
+
+.lego-btn-purple {
+  background-color: var(--c-purple);
+  color: #ffffff;
+  border-bottom: 5px solid var(--c-purple-lip);
+}
+
+.lego-btn-green {
+  background-color: var(--c-green);
+  color: #ffffff;
+  border-bottom: 5px solid var(--c-green-lip);
+}
+
+.lego-btn-cream {
+  background-color: var(--c-cream);
+  color: var(--ink);
+  border-bottom: 5px solid var(--c-cream-lip);
+}
+
+.lego-stud {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.78);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Tactile Toy-Workshop Motion Keyframes */
+@keyframes spark-emblem-breath {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-7px) scale(1.035) rotate(1.5deg);
+  }
+  75% {
+    transform: translateY(-2px) scale(0.995) rotate(-1deg);
+  }
+}
+
+@keyframes spark-orbit-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(8deg);
+  }
+}
+
+@keyframes spark-gear-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spark-belt-scroll {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(-48px);
+  }
+}
+
+@keyframes spark-conveyor-in {
+  0% {
+    transform: translateX(-180px) translateY(-18px) rotate(-10deg) scale(0.84);
+    opacity: 0;
+  }
+  55% {
+    transform: translateX(6px) translateY(0px) rotate(2deg) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spark-stamp-arm {
+  0%, 100% {
+    transform: translateY(-22px);
+  }
+  40%, 60% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes spark-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes spark-wiggle-hover {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.animate-emblem-growth {
+  animation: spark-emblem-breath 5.2s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+
+.animate-spark-float {
+  animation: spark-orbit-float 4.4s ease-in-out infinite;
+}
+
+.animate-spark-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-gear-spin 20s linear infinite;
+}
+
+.animate-spark-gear-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-gear-spin 15s linear infinite reverse;
+}
+
+.animate-belt-scroll {
+  animation: spark-belt-scroll 0.9s linear infinite;
+}
+
+.animate-conveyor-in {
+  animation: spark-conveyor-in 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-stamp-arm {
+  animation: spark-stamp-arm 680ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-rise-in {
+  animation: spark-rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Section Background & Showcase Animations */
+@keyframes spark-grass-sway {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(4.5deg); }
+}
+
+@keyframes spark-turbine-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spark-wave-drift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-18px); }
+}
+
+@keyframes spark-twinkle {
+  0%, 100% { opacity: 0.28; transform: scale(0.92); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+
+@keyframes spark-bubble-rise {
+  0% { transform: translateY(10px) scale(0.85); opacity: 0.25; }
+  50% { opacity: 0.85; }
+  100% { transform: translateY(-28px) scale(1.12); opacity: 0.12; }
+}
+
+@keyframes spark-aurora-shift {
+  0%, 100% { transform: translateX(-3%) scaleY(1); }
+  50% { transform: translateX(3%) scaleY(1.08); }
+}
+
+@keyframes spark-confetti-drift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.animate-grass-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: spark-grass-sway 4.4s ease-in-out infinite;
+}
+
+.animate-turbine-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-turbine-spin 9s linear infinite;
+}
+
+.animate-wave-drift {
+  animation: spark-wave-drift 6.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-twinkle 3.4s ease-in-out infinite;
+}
+
+.animate-bubble-rise {
+  animation: spark-bubble-rise 4.8s ease-in-out infinite;
+}
+
+.animate-aurora-shift {
+  animation: spark-aurora-shift 9s ease-in-out infinite;
+}
+
+.animate-confetti-drift {
+  animation: spark-confetti-drift 5.2s ease-in-out infinite;
+}
+
+.animate-jarvis-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-gear-spin 28s linear infinite;
+}
+
+.animate-jarvis-ring-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-gear-spin 18s linear infinite reverse;
+}
+
+/* Digital Pop-Out Card Animation for Student & Mentor Showcases */
+.showcase-pop-card {
+  position: relative;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.showcase-pop-card:hover {
+  transform: translateY(-8px) scale(1.022);
+  box-shadow: 0 18px 34px -10px rgba(37, 99, 235, 0.34), 8px 8px 0px #22d3ee;
+  border-color: #2563eb;
+}
+
+.micro-wiggle:hover {
+  animation: spark-wiggle-hover 340ms ease-in-out;
+}
+
+.micro-pop {
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.micro-pop:hover {
+  transform: scale(1.04) translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-emblem-growth,
+  .animate-spark-float,
+  .animate-spark-gear,
+  .animate-spark-gear-reverse,
+  .animate-belt-scroll,
+  .animate-conveyor-in,
+  .animate-stamp-arm,
+  .animate-rise-in,
+  .animate-grass-sway,
+  .animate-turbine-spin,
+  .animate-wave-drift,
+  .animate-twinkle,
+  .animate-bubble-rise,
+  .animate-aurora-shift,
+  .animate-confetti-drift,
+  .animate-jarvis-ring,
+  .animate-jarvis-ring-reverse {
+    animation: none !important;
+  }
+}
